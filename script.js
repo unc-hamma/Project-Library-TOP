@@ -8,13 +8,15 @@ const newBookDialog = document.querySelector("#new-book-dialog");       // dialo
 const newBookButton = document.querySelector(".add-book");              // add new book button
 const closeModal = document.querySelector("#close-modal");              // cancel button in modal 
 const form = document.querySelector("#new-book-dialog");                //form element in our modal 
+const deleteBook = document.querySelector(".delete-book-button");       // delete book button 
 
 
-function Book(title, author, pages, read) {
+function Book(title, author, pages, read, id) {
 	this.title = title;
 	this.author = author;
 	this.pages = pages;
 	this.read = read;
+    this.id = id;
 }
 
 Book.prototype.info = function () {
@@ -25,15 +27,10 @@ Book.prototype.info = function () {
     };
 
 function addBookToLibrary (title, author, pages, read){
-    const book = new Book(title, author, pages, read);
-    book.id = crypto.randomUUID();
+    const book = new Book(title, author, pages, read, crypto.randomUUID());
     myLibrary.push(book);
 }
 
-// addBookToLibrary("1984", "Orwell", 100, true);
-// addBookToLibrary("Crime & Punishment", "Dostoevsky", 100, false);
-// addBookToLibrary("Animal Farm", "Orwell", 100, true);
-// addBookToLibrary("War & Peace", "Tolstoy", 100, true);
 
 
 function showBooks () {
@@ -52,24 +49,21 @@ function showBooks () {
 
 showBooks();
 
-function addBookToDisplay(title, author, pages, read) {                 // function to add new books on screen when form is submitted
-    const newCard = document.createElement('div');                      // create new book card to show the new books
-    newCard.classList.add("book-card");
-    const newTitle = document.createElement('h3');
-    newCard.classList.add("book-title");
-    const newAuthor = document.createElement('p');
-    newCard.classList.add("book-author");
-    const newPages = document.createElement('p');
-    newCard.classList.add("book-pages");
-    const newRead = document.createElement('p');
-    newCard.classList.add("book-read");
-    newTitle.textContent = title;
-    newAuthor.textContent =author;
-    newPages.textContent = pages;
-    newRead.textContent = read;
+function addBookToDisplay(book) {                                       // function to add new books on screen when form is submitted
+    const clonedCard = bookCard.cloneNode(true);                        // clone a book card to put new info on it
+    const newTitle = clonedCard.querySelector("#book-title");
+    const newAuthor = clonedCard.querySelector("#book-author");
+    const newPages = clonedCard.querySelector("#book-pages");
+    const newRead = clonedCard.querySelector("#book-read");
 
-    newCard.append(newTitle, newAuthor, newPages, newRead);
-    bookDisplay.append(newCard);
+    clonedCard.dataset.id = book.id;                                    // add id data attribute to cloned book card to indentify it on deletion    
+    console.log(clonedCard.dataset.id)
+    newTitle.textContent = book.title;
+    newAuthor.textContent =book.author;
+    newPages.textContent = book.pages;
+    newRead.textContent = book.read;
+
+    bookDisplay.append(clonedCard);
 }
 
 
@@ -88,5 +82,16 @@ form.addEventListener('submit' , (event) => {
     const read = document.querySelector('input[name="read"]:checked').value;
 
     addBookToLibrary(title, author, pages, read);
-    addBookToDisplay(title, author, pages, read);
+    addBookToDisplay(myLibrary.at(-1));
+})
+
+bookDisplay.addEventListener('click', (event) => {                              // delete book event using event delegation
+
+    if(event.target.closest('.delete-book-button')){
+        const currentBook = event.target.closest('.book-card');
+        const id = currentBook.dataset.id;
+        const index = myLibrary.findIndex(book => book.id === id);
+        myLibrary.splice(index, 1);
+        currentBook.remove();
+    }   
 })
