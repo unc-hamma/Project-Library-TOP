@@ -23,11 +23,10 @@
                     <input type="text" id="author" name="author" required/>
                     <label for="pages">Pages</label>
                     <input type="text" id="pages" name="pages" required/>
-                    <label for="read">Have you read it ?</label>
-                    <label for="read">Yes</label>
-                    <input type="radio" id="read-true" name="read" value="yes" required/>
-                    <label for="read">No</label>
-                    <input type="radio" id="read-false" name="read" value="no" required/>
+                    <label>
+                        I have read this book
+                        <input type="checkbox" id="read" name="read" value="read" >
+                    </label>
 
                     <button type="submit">Add Book</button>
                     <button id="close-modal">Cancel</button>
@@ -39,24 +38,23 @@
                 <div class="card-text">
                     <div class="card-text-row">
                         <label for="book-title">Title :</label>
-                        <output id="book-title">1984</output>
+                        <output id="book-title"></output>
                     </div>
                     <div class="card-text-row">
                         <label for="book-author">Author :</label>
-                        <output id="book-author">Orwell</output>
+                        <output id="book-author"></output>
                     </div>
                     <div class="card-text-row">
                         <label for="book-pages">Pages :</label>
-                        <output id="book-pages">100</output>
+                        <output id="book-pages"></output>
                     </div>
                     <div class="card-text-row">
-                        <label for="book-read">Read :</label>
-                        <output id="book-read">Yes</output>
+                        <output id="book-read"></output>
                     </div>
                 </div>
                 <div class="book-card-buttons">
                     <button class="delete-book-button">Remove Book</button>
-                    <button class="card-icon-button"></button>
+                    <button class="change-read-button"></button>
                 </div>
             </div>
         </div>
