@@ -48,24 +48,25 @@
             <div class="book-card">
                 <div class="card-text">
                     <div class="card-text-row">
-                        <label for="book-title">Title :</label>
-                        <output id="book-title"></output>
+                        <output class="book-title"></output>
                     </div>
                     <div class="card-text-row">
                         <label for="book-author">Author :</label>
-                        <output id="book-author"></output>
+                        <output class="book-author"></output>
                     </div>
                     <div class="card-text-row">
                         <label for="book-pages">Pages :</label>
-                        <output id="book-pages"></output>
+                        <output class="book-pages"></output>
                     </div>
                     <div class="card-text-row">
-                        <output id="book-read"></output>
+                        <output class="book-read"></output>
                     </div>
                 </div>
                 <div class="book-card-buttons">
-                    <button class="delete-book-button">Remove Book</button>
                     <button class="change-read-button"></button>
+                    <button class="delete-book-button" aria-label="delete">
+                        <svg class="trash-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z" /></svg>
+                    </button>                    
                 </div>
             </div>
         </div>

@@ -74,7 +74,7 @@ input[type="text"], input[type="number"] {
 
 .book-display {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 40px;
 }
 
@@ -102,17 +102,23 @@ input[type="text"], input[type="number"] {
     align-items: center;
     justify-items: center;
     gap: 3px;
-    height: 230px;
-    width: 350px;
+    height: 250px;
+    width: 400px;
     padding: 20px;
     border-radius: 30px;
-    background-color: rgb(158, 169, 225);
+    background-color: white;
+    border-left: 2px solid rgb(144, 144, 232);
     font-size: large;
 }
 
-.card-text-row > output {
-    width: 50%;
-    background-color: aliceblue;
+.book-title {
+    font-size: larger;
+    font-weight: bold;
+}
+
+.book-author, .book-pages {
+    width: 60%;
+    background-color: rgb(245, 248, 249);
     border-radius: 4px;
     font-weight: bold;
 }
@@ -128,4 +134,55 @@ input[type="text"], input[type="number"] {
     display: flex;
     width: 100%;
     justify-content: space-between;
+    padding: 5px;
+}
+
+.book-card-buttons {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 6px;
+}
+
+.change-read-button {
+    height: 3rem;
+    width: 10rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 20px;
+    background-color: rgb(131, 181, 212);
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.change-read-button:hover {
+    transform: scale(1.1); 
+    box-shadow: 0 4px 12px rgba(37, 46, 219, 0.2);
+}
+
+.delete-book-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: White;
+}
+
+.trash-icon {
+    width: 36px;
+    height: 36px;
+    fill: rgb(219, 74, 74);
+    transition: transform 0.2s ease;
+}
+
+.logo-btn:focus-visible {
+  outline: 2px solid #db3c2d;
+  outline-offset: 4px;
+}
+
+.delete-book-button:hover .trash-icon{
+    transform: scale(1.3); 
 }

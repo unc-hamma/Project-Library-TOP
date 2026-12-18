@@ -1,7 +1,4 @@
-const myLibrary = [];                                                   // array to store books
-const bookTitle = document.querySelector(".book-title");                // book title in book cards
-const bookAuthor = document.querySelector(".book-author");              // book author in book cards
-const bookPages = document.querySelector(".book-pages");                // book pages in book cards
+const myLibrary = [];
 const bookCard = document.querySelector(".book-card");                  // book card element
 const bookDisplay = document.querySelector(".book-display");            
 const newBookDialog = document.querySelector("#new-book-dialog");       // dialog modal 
@@ -37,10 +34,10 @@ function showBooks () {
     bookDisplay.textContent = "";                                           // reset the display container to avoid duplication                                                        
     for(const book of myLibrary){
         const clonedCard = bookCard.cloneNode(true);                        // clone a book card to put new info on it
-        const newTitle = clonedCard.querySelector("#book-title");
-        const newAuthor = clonedCard.querySelector("#book-author");
-        const newPages = clonedCard.querySelector("#book-pages");
-        const newRead = clonedCard.querySelector("#book-read");
+        const newTitle = clonedCard.querySelector(".book-title");
+        const newAuthor = clonedCard.querySelector(".book-author");
+        const newPages = clonedCard.querySelector(".book-pages");
+        const newRead = clonedCard.querySelector(".book-read");
         const newChangeRead = clonedCard.querySelector(".change-read-button");
 
         clonedCard.dataset.id = book.id;                                    // add id data attribute to cloned book card to indentify it on deletion    
@@ -48,8 +45,14 @@ function showBooks () {
         newAuthor.textContent = book.author;
         newPages.textContent = book.pages;
         newRead.textContent = book.read;
-        if(book.read === 'Read') newChangeRead.textContent = 'Mark as Unread';
-        else newChangeRead.textContent = ' Mark as Read';
+        if(book.read === 'Read') {
+            newRead.style.color = "green"
+            newChangeRead.textContent = 'Mark as Unread';
+        }
+        else {
+            newRead.style.color = 'red';
+            newChangeRead.textContent = ' Mark as Read';
+        }
 
         bookDisplay.append(clonedCard);
     }
@@ -97,7 +100,6 @@ bookDisplay.addEventListener('click', (event) => {                              
         const id = currentBook.dataset.id;
         const index = myLibrary.findIndex(book => book.id === id);
         myLibrary[index].changeRead();
-        console.log(myLibrary);
         showBooks();
     }   
 })
