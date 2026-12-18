@@ -2,11 +2,8 @@ const myLibrary = [];
 const bookCard = document.querySelector(".book-card");                  // book card element
 const bookDisplay = document.querySelector(".book-display");            
 const newBookDialog = document.querySelector("#new-book-dialog");       // dialog modal 
-const newBookButton = document.querySelector(".add-book");              // add new book button
-const closeModal = document.querySelector("#close-modal-btn");              // cancel button in modal 
-const form = document.querySelector("#new-book-dialog");                //form element in our modal 
-const deleteBook = document.querySelector(".delete-book-button");       // delete book button 
-const changeRead = document.querySelector(".change-read-button");       // change read status button
+const closeModal = document.querySelector("#close-modal-btn");          // cancel button in modal 
+const form = document.querySelector("#new-book-form");                //form element in our modal
 
 
 function Book(title, author, pages, read, id) {
@@ -51,7 +48,7 @@ function showBooks () {
         }
         else {
             newRead.style.color = 'red';
-            newChangeRead.textContent = ' Mark as Read';
+            newChangeRead.textContent = 'Mark as Read';
         }
 
         bookDisplay.append(clonedCard);
@@ -63,8 +60,12 @@ showBooks();
 
 closeModal.addEventListener('click', (event) =>{
     event.preventDefault();
-     newBookDialog.close();
-    });
+    newBookDialog.close();
+});
+
+newBookDialog.addEventListener('close', () => {
+    form.reset();
+})
 
 
 form.addEventListener('submit' , (event) => {                                       // new book form submit event
@@ -80,22 +81,20 @@ form.addEventListener('submit' , (event) => {                                   
     
     addBookToLibrary(title, author, pages, read);
     showBooks();
+    newBookDialog.close();
 })
 
-bookDisplay.addEventListener('click', (event) => {                              // delete book event using event delegation
+bookDisplay.addEventListener('click', (event) => {                             
 
-    if(event.target.closest('.delete-book-button')){
+    if(event.target.closest('.delete-book-button')){                            // delete book event using event delegation
         const currentBook = event.target.closest('.book-card');
         const id = currentBook.dataset.id;
         const index = myLibrary.findIndex(book => book.id === id);
         myLibrary.splice(index, 1);
         currentBook.remove();
-    }   
-})
+    } 
 
-bookDisplay.addEventListener('click', (event) => {                              // change book read status event using event delegation
-
-    if(event.target.closest('.change-read-button')){
+    if(event.target.closest('.change-read-button')){                             // change book read status event using event delegation
         const currentBook = event.target.closest('.book-card');
         const id = currentBook.dataset.id;
         const index = myLibrary.findIndex(book => book.id === id);

@@ -74,7 +74,7 @@ input[type="text"], input[type="number"] {
 
 .book-display {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     gap: 40px;
 }
 
@@ -168,7 +168,6 @@ input[type="text"], input[type="number"] {
     border: none;
     padding: 0;
     cursor: pointer;
-    color: White;
 }
 
 .trash-icon {
@@ -178,7 +177,7 @@ input[type="text"], input[type="number"] {
     transition: transform 0.2s ease;
 }
 
-.logo-btn:focus-visible {
+.delete-book-button:focus-visible {
   outline: 2px solid #db3c2d;
   outline-offset: 4px;
 }
